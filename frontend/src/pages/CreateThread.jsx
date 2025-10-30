@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 const CreateThread = () => {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
+  const [category, setCategory] = useState(""); // optional
   const [loading, setLoading] = useState(false);
   const token = localStorage.getItem("token");
   const navigate = useNavigate();
@@ -14,34 +15,31 @@ const CreateThread = () => {
     setLoading(true);
 
     try {
-      const res = await fetch("http://localhost:3000/graphql", {
+      const res = await fetch("http://localhost:3000/api/threads", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
-          query: `
-            mutation {
-              createThread(title: "${title}", content: "${content}") {
-                id
-                title
-                content
-              }
-            }
-          `,
+          title,
+          content,
+          category, // optional
         }),
       });
 
       const data = await res.json();
-      if (data.data?.createThread) {
+
+      if (data.success) {
+        alert("Thread created successfully!");
         navigate("/home");
       } else {
-        alert("Failed to create thread");
-        console.error(data.errors);
+        alert(data.message || "Failed to create thread");
+        console.error(data);
       }
     } catch (err) {
       console.error("Error creating thread:", err);
+      alert("Something went wrong while creating the thread.");
     } finally {
       setLoading(false);
     }
@@ -49,7 +47,9 @@ const CreateThread = () => {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100">
-      <h1 className="text-3xl font-bold text-blue-600 mb-6">Create New Thread</h1>
+      <h1 className="text-3xl font-bold text-blue-600 mb-6">
+        Create New Thread
+      </h1>
 
       <form
         onSubmit={handleSubmit}
@@ -75,6 +75,17 @@ const CreateThread = () => {
             rows="4"
             className="mt-1 w-full border border-gray-300 rounded-md px-3 py-2 focus:ring focus:ring-blue-300 focus:outline-none"
           ></textarea>
+        </label>
+
+        <label className="block mb-3">
+          <span className="text-gray-700 font-medium">Category (optional)</span>
+          <input
+            type="text"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            placeholder="e.g. Web Development"
+            className="mt-1 w-full border border-gray-300 rounded-md px-3 py-2 focus:ring focus:ring-blue-300 focus:outline-none"
+          />
         </label>
 
         <button

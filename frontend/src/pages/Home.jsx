@@ -63,20 +63,26 @@ const Home = () => {
       </h1>
       <p className="text-gray-700 mt-2 mb-6">Here are the latest threads:</p>
 
-      <div className="space-y-6 w-full flex flex-col items-center">
-        {threads.length > 0 ? (
-          threads.map((thread) => (
-            <ThreadCard
-              key={thread.id}
-              title={thread.title}
-              content={thread.content}
-              author={thread.createdBy?.name || "Anonymous"}
-            />
-          ))
-        ) : (
-          <p className="text-gray-600">No threads yet.</p>
-        )}
+     <div className="space-y-6 w-full flex flex-col items-center">
+  {threads.length > 0 ? (
+    threads.map((thread) => (
+      <div
+        key={thread.id}
+        onClick={() => navigate(`/thread/${thread.id}`)}
+        className="w-full max-w-2xl cursor-pointer"
+      >
+        <ThreadCard
+          title={thread.title}
+          content={thread.content}
+          author={thread.createdBy?.name || "Anonymous"}
+        />
       </div>
+    ))
+  ) : (
+    <p className="text-gray-600">No threads yet.</p>
+  )}
+</div>
+
 
       <button
         onClick={handleLogout}

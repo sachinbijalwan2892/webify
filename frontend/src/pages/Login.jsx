@@ -13,21 +13,27 @@ export default function Login() {
     setError("");
 
     try {
-      const { data } = await axios.post("http://localhost:3000/api/auth/login", {
-        email,
-        password,
-      });
+  const { data } = await axios.post("http://localhost:3000/api/auth/login", {
+    email,
+    password,
+  });
 
-      // ✅ Save token & user to localStorage
-      localStorage.setItem("token", data.token);
-      localStorage.setItem("user", JSON.stringify(data.user));
+  console.log("Backend login response:", data);
 
-      // ✅ Redirect to Home
-      navigate("/home");
+  // ✅ Save correct fields to localStorage
+  localStorage.setItem("token", data.jwtToken);
+  localStorage.setItem(
+    "user",
+    JSON.stringify({ name: data.name, email: data.email })
+  );
 
-    } catch (err) {
-      setError(err.response?.data?.message || "Login failed");
-    }
+  // ✅ Redirect to Home
+  navigate("/home");
+
+} catch (err) {
+  setError(err.response?.data?.message || "Login failed");
+}
+
   };
 
   return (

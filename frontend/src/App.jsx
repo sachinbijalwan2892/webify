@@ -3,6 +3,7 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Home from "./pages/Home";
 import CreateThread from "./pages/CreateThread";
+import ThreadDetail from "./pages/ThreadDetail";
 import PrivateRoute from "./router/PrivateRoute";
 
 export default function App() {
@@ -10,6 +11,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
+
       <Route
         path="/home"
         element={
@@ -18,11 +20,22 @@ export default function App() {
           </PrivateRoute>
         }
       />
+
       <Route
         path="/create-thread"
         element={
           <PrivateRoute>
             <CreateThread />
+          </PrivateRoute>
+        }
+      />
+
+      {/* ✅ FIXED route name (plural) */}
+      <Route
+        path="/threads/:id"
+        element={
+          <PrivateRoute>
+            <ThreadDetail />
           </PrivateRoute>
         }
       />
